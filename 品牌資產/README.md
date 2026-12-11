@@ -40,7 +40,7 @@
 | 強調色 | `--ctp-accent` = mauve | `#cba6f7` | 連結 hover、圖示、按鈕、標籤、游標 |
 | 小記號 | `--ctp-primary` = pink（2026-10-16 起，原本 green） | `#f5c2e7` | 置頂圖釘、選單勾選、連線狀態、收藏書籤、導覽列目前頁面的點 |
 | 背景 | `--ctp-base`／`mantle`／`crust` | `#1e1e2e`／`#181825`／`#11111b` | 頁面、卡片、深色陰影 |
-| 文字 | `--ctp-fg`／`muted`／`faint` | text／subtext0／overlay1 | 標題、說明、日期 |
+| 文字 | `--ctp-fg`／`muted`／`faint` | text／subtext0／overlay2（Latte：text／subtext1／subtext0 與 subtext1 之間） | 標題、說明、日期。2026-11-27 依 Lighthouse 調整：faint 原本 overlay1 對比不足 4.5:1（見功能 32） |
 | Logo 圓盤 | 固定值 | `#f2eef9` | 所有配色都一樣 |
 
 ### 卡片：星空紫（統一）

@@ -127,5 +127,56 @@ export default function createNoteLinkStrategy ({ serverurl, currentNoteId, edit
     })
   }
 
-  return { strategy, onSelect }
+  // Lilith (feature 31): "[[" + part of a title suggests notes; picking one inserts
+  // "[[title]]". The typed text itself is the last choice: a link to a note that does not
+  // exist yet, which offers to create it when clicked.
+  const WIKI_MATCH = /\[\[([^[\]|\n]{0,100})$/
+  function closingBrackets () {
+    const cursor = editor.getCursor()
+    return editor.getLine(cursor.line).slice(cursor.ch, cursor.ch + 2) === ']]' ? '' : ']]'
+  }
+  const wikiStrategy = {
+    match: WIKI_MATCH,
+    index: 1,
+    idProperty: 'key',
+    search: function (term, callback) {
+      if (!isLoggedIn()) return callback([])
+      const typed = (term || '').trim()
+      const query = typed.toLowerCase()
+      // (review fix) the list without q holds only the newest 50 notes: with text typed,
+      // let the server filter all of them
+      const load = typed
+        ? $.ajax({ url: serverurl + '/api/lilith/notes', data: { q: typed }, dataType: 'json' }).then((d) => (d && d.notes) || [])
+        : fetchNotes()
+      load.then((notes) => {
+        const seen = new Set()
+        const list = notes
+          .filter((n) => n.id !== currentNoteId)
+          .filter((n) => !query || n.title.toLowerCase().includes(query))
+          .filter((n) => { const k = n.title.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true })
+          .slice(0, 30)
+          .map((n) => ({ key: 'wiki:' + n.id, title: safeLinkText(n.title), owned: n.owned }))
+        if (typed && !seen.has(query)) list.push({ key: 'wiki-new', title: safeLinkText(typed), create: true })
+        callback(list)
+      }, () => callback(typed ? [{ key: 'wiki-new', title: safeLinkText(typed), create: true }] : []))
+    },
+    template: function (item) {
+      if (item.create) {
+        return '<div class="note-link-item note-link-create"><i class="fa fa-plus fa-fw"></i>' +
+          '<div class="note-link-text"><div class="note-link-title">連到「' + escapeHtml(item.title) + '」</div>' +
+          '<div class="note-link-sub">還沒有這篇筆記，點連結時可以建立</div></div></div>'
+      }
+      return '<div class="note-link-item"><i class="fa fa-link fa-fw"></i>' +
+        '<div class="note-link-text"><div class="note-link-title">' + escapeHtml(item.title) + '</div>' +
+        '<div class="note-link-sub">' + (item.owned ? '我的筆記' : '瀏覽紀錄') + '</div></div></div>'
+    },
+    replace: function (item) {
+      return escapeReplacement('[[' + item.title + closingBrackets())
+    },
+    context: function () {
+      return notInCode()
+    }
+  }
+
+  return { strategy, onSelect, wikiStrategy }
 }

@@ -37,3 +37,6 @@ site/
 !.yarn/releases
 !.yarn/sdks
 !.yarn/versions
+
+# Lilith (feature 33): docker compose settings hold the session secret
+.env

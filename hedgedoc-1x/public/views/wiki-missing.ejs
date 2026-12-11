@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <%- include('includes/favicon') %>
+    <base href="<%- serverURL %>/">
+    <title>找不到筆記 - Lilith</title>
+    <%- include('includes/font-preload') %>
+    <%- include('build/cover-pack-header') %>
+    <script src="<%- serverURL %>/js/catppuccin.js?v=126"></script>
+    <link rel="stylesheet" href="<%- serverURL %>/css/catppuccin.css?v=126">
+</head>
+
+<%# Lilith (feature 31): a [[title]] link whose note does not exist (or the reader may not open it) %>
+<body class="lilith-login-page">
+    <header class="login-topbar">
+        <a class="login-brand" href="<%- serverURL %>/"><img class="ctp-brand-logo" src="<%- serverURL %>/icons/android-chrome-192x192.png" alt="" width="28" height="28">Lilith</a>
+    </header>
+    <main class="login-main ctp-wiki-missing">
+        <h1 class="login-title"><i class="fa fa-chain-broken" aria-hidden="true"></i> 還沒有這篇筆記</h1>
+        <p>找不到標題為「<strong><%= title %></strong>」的筆記<%= signin ? '' : '，或需要登入才能閱讀' %>。</p>
+        <% if (canCreate) { %>
+        <p>要建立它嗎？建立後，所有寫著 <code>[[<%= title %>]]</code> 的連結都會指向這篇筆記。</p>
+        <p><button type="button" class="btn btn-primary ctp-wiki-create" data-title="<%= title %>">建立「<%= title %>」</button> <a class="btn btn-default ctp-wiki-back" href="<%- serverURL %>/">回上一頁</a></p>
+        <p class="ctp-team-msg ctp-bad ctp-wiki-msg" role="alert"></p>
+        <% } else if (!signin) { %>
+        <p><a class="btn btn-primary" href="<%- serverURL %>/login">登入</a> <a class="btn btn-default ctp-wiki-back" href="<%- serverURL %>/">回上一頁</a></p>
+        <% } else { %>
+        <p><a class="btn btn-default ctp-wiki-back" href="<%- serverURL %>/">回上一頁</a></p>
+        <% } %>
+    </main>
+</body>
+
+</html>

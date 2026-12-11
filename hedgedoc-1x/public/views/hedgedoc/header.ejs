@@ -21,6 +21,9 @@
                 <i class="fa fa-caret-down"></i>
             </a>
             <ul class="dropdown-menu list" role="menu" aria-labelledby="menu">
+                <%# Lilith (feature 32): phones have no Ctrl+K and no bell here; lilith-palette.js opens the palette %>
+                <li role="presentation"><a role="menuitem" class="ctp-palette-open" tabindex="-1"><i class="fa fa-search fa-fw" aria-hidden="true"></i> 搜尋與指令</a>
+                </li>
                 <% if (!disableNoteCreation) { %>
                 <li role="presentation"><a role="menuitem" class="ui-new" tabindex="-1" href="<%- serverURL %>/new" target="_blank" rel="noopener"><i class="fa fa-plus fa-fw"></i> <%= __('New') %></a>
                 </li>
@@ -148,7 +151,7 @@
                 </a>
             </li>
             <li>
-                <a data-toggle="dropdown" class="ctp-nav-icon" title="<%= __('Menu') %>" aria-label="<%= __('Menu') %>">
+                <a data-toggle="dropdown" class="ctp-nav-icon" role="button" tabindex="0" title="<%= __('Menu') %>" aria-label="<%= __('Menu') %>">
                     <i class="fa fa-ellipsis-h"></i>
                 </a>
                 <ul class="dropdown-menu list" role="menu" aria-labelledby="menu">

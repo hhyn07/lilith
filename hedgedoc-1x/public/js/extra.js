@@ -1261,6 +1261,11 @@ md.use(tocPlugin)
 md.use(slidesharePlugin)
 md.use(speakerdeckPlugin)
 md.use(pdfPlugin)
+// Lilith (feature 31): [[note title]] links; "from" tells the server which note the link is
+// in (the published page keeps readers on published pages, and the author's notes win)
+md.use(require('./lib/wikilink'), {
+  href: (title) => `${window.serverurl || ''}/lilith/wiki/${encodeURIComponent(title)}?from=${encodeURIComponent(window.location.pathname)}`
+})
 
 export default {
   md

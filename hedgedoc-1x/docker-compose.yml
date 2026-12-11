@@ -1,0 +1,24 @@
+# Lilith (feature 33): run Lilith in a container.
+#   1. copy .env.example to .env and fill it in (at least CMD_SESSION_SECRET and CMD_DOMAIN)
+#   2. docker compose up -d --build
+# The database and uploaded images live in the two named volumes; back them up.
+# The port is published on this computer only (127.0.0.1): put HTTPS in front of it
+# (Cloudflare Tunnel, Caddy, ...), see 功能/33-上線前補強/README.md.
+services:
+  lilith:
+    build: .
+    image: lilith:latest
+    restart: unless-stopped
+    env_file: .env
+    # the same port inside and outside: with CMD_URL_ADDPORT=true the links carry it
+    environment:
+      CMD_PORT: ${LILITH_PORT:-3000}
+    ports:
+      - "127.0.0.1:${LILITH_PORT:-3000}:${LILITH_PORT:-3000}"
+    volumes:
+      - lilith-data:/data
+      - lilith-uploads:/app/public/uploads
+
+volumes:
+  lilith-data:
+  lilith-uploads:

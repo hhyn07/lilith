@@ -268,6 +268,8 @@ app.use(require('./lib/web/imageRouter'))
 app.use(require('./lib/web/noteLinkRouter'))
 app.use(require('./lib/web/profileRouter'))
 app.use(require('./lib/web/noteListRouter'))
+app.use(require('./lib/web/searchRouter')) // feature 29
+app.use(require('./lib/web/wikiRouter')) // feature 31
 app.use(require('./lib/web/bookRouter'))
 app.use(require('./lib/web/myPagesRouter'))
 app.use(require('./lib/web/teamRouter'))

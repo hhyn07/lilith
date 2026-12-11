@@ -10,7 +10,7 @@ const logger = require('../../../logger')
 const { urlencodedParser } = require('../../utils')
 const errors = require('../../../errors')
 const rateLimit = require('../../middleware/rateLimit')
-const { checkUsername, checkPassword } = require('../../accountRules')
+const { checkUsername, checkPassword, normalizeEmail, findUserByEmail } = require('../../accountRules')
 
 const emailAuth = module.exports = Router()
 
@@ -18,11 +18,8 @@ passport.use(new LocalStrategy({
   usernameField: 'email'
 }, function (email, password, done) {
   if (!validator.isEmail(email)) return done(null, false)
-  models.User.findOne({
-    where: {
-      email
-    }
-  }).then(function (user) {
+  // Lilith (feature 33): any case of the address signs in
+  findUserByEmail(email).then(function (user) {
     if (!user) return done(null, false)
     user.verifyPassword(password).then(verified => {
       if (verified) {
@@ -45,7 +42,7 @@ if (config.allowEmailRegister) {
   emailAuth.post('/register', rateLimit.userEndpoints, urlencodedParser, async function (req, res, next) {
     const body = req.body || {}
     const username = typeof body.username === 'string' ? body.username.trim() : ''
-    const email = typeof body.email === 'string' ? body.email.trim() : ''
+    const email = normalizeEmail(body.email) // feature 33: stored in lower case
     const password = typeof body.password === 'string' ? body.password : ''
 
     const fail = function (message) {
@@ -61,6 +58,8 @@ if (config.allowEmailRegister) {
     if (problem) return fail(problem)
 
     try {
+      // an older account may have the address in another case
+      if (await findUserByEmail(email)) return fail('這個 Email 已經註冊過了，請直接登入。')
       const [user, created] = await models.User.findOrCreate({
         where: { email },
         defaults: {

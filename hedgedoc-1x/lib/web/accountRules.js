@@ -25,7 +25,28 @@ function checkPassword (value) {
   return null
 }
 
+// (feature 33) e-mail addresses are compared without case: "Alice@x.com" and
+// "alice@x.com" are one account. New addresses are stored in lower case; older ones
+// keep their spelling and are still found.
+function normalizeEmail (value) {
+  return typeof value === 'string' ? value.trim().toLowerCase() : ''
+}
+
+// the account with this e-mail (any case), or null; an exact match wins
+// (should two old accounts differ only in case)
+async function findUserByEmail (email) {
+  const models = require('../models')
+  const Sequelize = require('sequelize')
+  const raw = typeof email === 'string' ? email.trim() : ''
+  if (!raw) return null
+  const exact = await models.User.findOne({ where: { email: raw } })
+  if (exact) return exact
+  return models.User.findOne({ where: Sequelize.where(Sequelize.fn('lower', Sequelize.col('email')), normalizeEmail(raw)) })
+}
+
 module.exports = {
+  normalizeEmail,
+  findUserByEmail,
   USERNAME_MAX_LENGTH,
   PASSWORD_MIN_LENGTH,
   PASSWORD_MAX_LENGTH,

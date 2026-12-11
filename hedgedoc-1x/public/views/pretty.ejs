@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-TW">
 
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black">
     <meta name="mobile-web-app-capable" content="yes">
@@ -27,8 +27,8 @@
     <%- include('includes/favicon.ejs') %>
     <link rel="stylesheet" href='<%- serverURL %>/build/emojify.js/dist/css/basic/emojify.min.css'>
     <%- include('build/pretty-pack-header') %>
-    <script src="<%- serverURL %>/js/catppuccin.js?v=123"></script>
-    <link rel="stylesheet" href="<%- serverURL %>/css/catppuccin.css?v=123">
+    <script src="<%- serverURL %>/js/catppuccin.js?v=126"></script>
+    <link rel="stylesheet" href="<%- serverURL %>/css/catppuccin.css?v=126">
 </head>
 
 <body style="display:none;">
@@ -37,11 +37,11 @@
         The separate info bar under it is gone: its facts are here now. %>
     <header class="ctp-pretty-bar unselectable hidden-print">
         <div class="ctp-pretty-left">
-            <a class="ctp-pretty-brand" href="<%- serverURL %>/"><img class="ctp-brand-logo" src="<%- serverURL %>/icons/android-chrome-192x192.png" alt="" width="28" height="28"><span class="ctp-brand">Lilith</span></a>
+            <a class="ctp-pretty-brand" href="<%- serverURL %>/" aria-label="Lilith 首頁"><img class="ctp-brand-logo" src="<%- serverURL %>/icons/android-chrome-192x192.png" alt="" width="28" height="28"><span class="ctp-brand">Lilith</span></a>
             <nav class="ctp-pretty-modes" aria-label="開啟方式">
                 <a class="ui-edit-mode" data-mode="edit" href="#" title="編輯" aria-label="編輯"><i class="fa fa-pencil fa-fw" aria-hidden="true"></i></a>
                 <a class="ui-edit-mode" data-mode="both" href="#" title="雙欄（編輯＋預覽）" aria-label="雙欄"><i class="fa fa-columns fa-fw" aria-hidden="true"></i></a>
-                <span class="active" aria-current="page" title="檢視（目前）" aria-label="檢視"><i class="fa fa-eye fa-fw" aria-hidden="true"></i></span>
+                <span class="active" role="img" aria-current="page" title="檢視（目前）" aria-label="檢視（目前）"><i class="fa fa-eye fa-fw" aria-hidden="true"></i></span>
             </nav>
             <span class="ctp-pretty-meta">
                 <% if(lastchangeuserprofile) { %>

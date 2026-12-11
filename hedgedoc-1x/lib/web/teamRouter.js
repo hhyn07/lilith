@@ -35,6 +35,7 @@ const logger = require('../logger')
 const models = require('../models')
 const teams = require('../teams')
 const noteUtil = require('./note/util')
+const { findUserByEmail } = require('./accountRules')
 const noteListRouter = require('./noteListRouter')
 const notify = require('../notify')
 
@@ -207,7 +208,7 @@ async function findUser (who) {
   const q = typeof who === 'string' ? who.trim() : ''
   if (!q || q.length > 254) return { error: '請輸入使用者名稱或 Email' }
   if (validator.isEmail(q)) {
-    const u = await models.User.findOne({ where: { email: q.toLowerCase() } }) || await models.User.findOne({ where: { email: q } })
+    const u = await findUserByEmail(q) // feature 33: any case
     return u ? { user: u } : { error: '找不到這個 Email 的帳號（對方要先註冊 Lilith）' }
   }
   // display names live in the profile JSON, or (no profile) are the part of the e-mail

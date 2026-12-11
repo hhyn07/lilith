@@ -1,0 +1,16 @@
+# Lilith (feature 33): never put secrets, data or local builds into the image
+node_modules
+.yarn/cache
+.yarn/install-state.gz
+public/build
+public/uploads/*
+!public/uploads/.gitkeep
+config.json
+*.sqlite
+*.sqlite-journal
+*.log
+.env
+.env.*
+.git
+test
+docs

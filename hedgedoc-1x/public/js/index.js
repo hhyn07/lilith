@@ -3904,6 +3904,7 @@ const noteLinks = createNoteLinkStrategy({
 $(editor.getInputField())
   .textcomplete(
     [
+      noteLinks.wikiStrategy, // feature 31: "[[" before "[text](" (both start with "[")
       noteLinks.strategy,
       {
         // emoji strategy

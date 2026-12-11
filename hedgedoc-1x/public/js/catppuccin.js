@@ -17,6 +17,9 @@
     { id: 'mocha', name: 'Mocha', dark: true, base: '#1e1e2e', accent: '#cba6f7' }
   ]
   const STORAGE_KEY = 'ctpFlavor'
+  // where this script was loaded from: the server URL (works under a sub-path) and the cache version
+  const selfSrc = document.currentScript ? document.currentScript.src : ''
+  const selfMatch = /^(.*)\/js\/catppuccin\.js(?:\?v=([\w.-]+))?/.exec(selfSrc)
   const switchers = []
   const darkQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null
 
@@ -56,6 +59,17 @@
 
   let currentChoice = readChoice()
   apply(currentChoice)
+  // feature 30: the command palette switches the flavor through this
+  window.lilithTheme = {
+    flavors: FLAVORS.map(f => ({ id: f.id, name: f.name })),
+    current: () => currentChoice,
+    set: function (choice) {
+      if (choice !== 'auto' && !FLAVORS.some(f => f.id === choice)) return
+      currentChoice = choice
+      save(choice)
+      apply(choice)
+    }
+  }
   // chosen in another tab or in a frame (the book editing page): follow it
   window.addEventListener('storage', function (e) {
     if (e.key !== STORAGE_KEY) return
@@ -2029,6 +2043,20 @@
     })
 
     apply(currentChoice)
+
+    // feature 30: command palette (Ctrl+K) and full-text search on every page;
+    // feature 31: [[note]] links (missing ones marked) and backlinks under the note
+    if (selfMatch && window.fetch) {
+      ['lilith-palette', 'lilith-links'].forEach(function (name) {
+        if (document.getElementById(name + '-script')) return
+        const s = document.createElement('script')
+        s.id = name + '-script'
+        s.src = selfMatch[1] + '/js/' + name + '.js' + (selfMatch[2] ? '?v=' + selfMatch[2] : '')
+        s.setAttribute('data-base', selfMatch[1])
+        s.async = true
+        document.body.appendChild(s)
+      })
+    }
   }
 
   if (document.readyState === 'loading') {

@@ -28,8 +28,8 @@
                                 <% } %>
                                 <span class="ctp-bell-slot" hidden></span>
                                 <span class="ui-profile dropdown pull-right">
-                                    <button id="profileLabel" class="btn btn-sm btn-link ui-profile-label" style="padding-right: 0;" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                        <img class="ui-avatar" width="20" height="20"><span class="hidden-xs hidden-sm">&ensp;<span class="ui-name"></span></span>&ensp;<i class="fa fa-caret-down"></i>
+                                    <button id="profileLabel" class="btn btn-sm btn-link ui-profile-label" style="padding-right: 0;" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" aria-label="帳號選單">
+                                        <img class="ui-avatar" alt="" width="20" height="20"><span class="hidden-xs hidden-sm">&ensp;<span class="ui-name"></span></span>&ensp;<i class="fa fa-caret-down"></i>
                                     </button>
                                     <ul class="dropdown-menu" aria-labelledby="profileLabel">
                                         <li><a href="#" class="ui-edit-profile" data-toggle="modal" data-target=".profile-modal"><i class="fa fa-user fa-fw"></i> 編輯使用者資料</a></li>
@@ -234,7 +234,7 @@
                 <div class="inner">
                     <%# Lilith: like Blowfish's footer, the site on the left, what powers it on the right %>
                     <p class="ctp-copyright">&copy; <%= new Date().getFullYear() %> Lilith</p>
-                    <select class="ui-locale"></select>
+                    <select class="ui-locale" aria-label="語言"></select>
                     <p class="ctp-poweredby">
                         <%- __('Powered by %s', '<a href="https://hedgedoc.org">HedgeDoc</a>') %> | <a href="<%- serverURL %>/s/release-notes" target="_blank" rel="noopener"><%= __('Releases') %></a> | <a href="<%- sourceURL %>" target="_blank" rel="noopener"><%= __('Source Code') %></a><% if(imprint) { %> | <a href="<%- serverURL %>/s/imprint" target="_blank" rel="noopener"><%= __('Imprint') %></a><% } %><% if(privacyStatement) { %> | <a href="<%- serverURL %>/s/privacy" target="_blank" rel="noopener"><%= __('Privacy') %></a><% } %><% if(termsOfUse) { %> | <a href="<%- serverURL %>/s/terms-of-use" target="_blank" rel="noopener"><%= __('Terms of Use') %></a><% } %>
                     </p>

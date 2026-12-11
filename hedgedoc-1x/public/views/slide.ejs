@@ -1,8 +1,10 @@
 <!doctype html>
 <%# Lilith: use the Catppuccin slide styles unless the note picks its own reveal.js theme %>
-<html data-ctp-slides="<%= (typeof theme !== 'undefined' && theme) ? 'custom' : 'lilith' %>">
+<html lang="zh-TW" data-ctp-slides="<%= (typeof theme !== 'undefined' && theme) ? 'custom' : 'lilith' %>">
     <head>
         <meta charset="utf-8">
+        <%# Lilith (feature 32): phones get the real width (reveal.js scales the slides itself) %>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta name="apple-mobile-web-app-capable" content="yes">
         <meta name="apple-mobile-web-app-status-bar-style" content="black">
         <meta name="mobile-web-app-capable" content="yes">
@@ -29,8 +31,8 @@
         <link rel="stylesheet" href="<%- serverURL %>/build/reveal.js/lib/css/zenburn.css">
         <!-- For overwrite reveal.js -->
         <link rel="stylesheet" href="<%- serverURL %>/css/slide.css">
-        <script src="<%- serverURL %>/js/catppuccin.js?v=123"></script>
-        <link rel="stylesheet" href="<%- serverURL %>/css/catppuccin.css?v=123">
+        <script src="<%- serverURL %>/js/catppuccin.js?v=126"></script>
+        <link rel="stylesheet" href="<%- serverURL %>/css/catppuccin.css?v=126">
 
         <!-- Printing and PDF exports -->
         <script nonce="<%= cspNonce %>">

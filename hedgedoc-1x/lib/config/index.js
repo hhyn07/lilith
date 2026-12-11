@@ -162,7 +162,8 @@ if (Object.keys(process.env).toString().indexOf('HMD_') !== -1) {
 }
 
 // Generate session secret if it stays on default values
-if (config.sessionSecret === 'secret') {
+// (Lilith feature 33: an empty CMD_SESSION_SECRET= counts as not set; it made every request fail)
+if (config.sessionSecret === 'secret' || !config.sessionSecret) {
   logger.warn('Session secret not set. Using random generated one. Please set `sessionSecret` in your config.json file. All users will be logged out.')
   config.sessionSecret = crypto.randomBytes(Math.ceil(config.sessionSecretLen / 2)) // generate crypto graphic random number
     .toString('hex') // convert to hexadecimal format

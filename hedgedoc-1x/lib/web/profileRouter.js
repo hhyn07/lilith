@@ -8,7 +8,7 @@ const validator = require('validator')
 const logger = require('../logger')
 const models = require('../models')
 const rateLimit = require('./middleware/rateLimit')
-const { checkPassword } = require('./accountRules')
+const { checkPassword, normalizeEmail, findUserByEmail } = require('./accountRules')
 const errors = require('../errors')
 const { recentPublicNotes } = require('../publicNotes')
 
@@ -88,9 +88,9 @@ profileRouter.post('/api/lilith/me', requireLogin, rateLimit.userEndpoints, json
 
     let email = user.email
     if (wantsEmail) {
-      email = body.email.trim()
+      email = normalizeEmail(body.email) // feature 33
       if (!validator.isEmail(email)) return jsonError(res, 400, 'E-Mail 格式不正確')
-      const taken = await models.User.findOne({ where: { email } })
+      const taken = await findUserByEmail(email)
       if (taken && taken.id !== user.id) return jsonError(res, 409, '這個 E-Mail 已經被使用')
       user.email = email
     }
